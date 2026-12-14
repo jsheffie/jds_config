@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+# claude-tab-groups - list and close idle Claude tab groups in Chrome profiles.
+#
+# Usage:
+#   claude-tab-groups [--profile P]... [--idle MIN]          dry run: show what would close
+#   claude-tab-groups [--profile P]... [--idle MIN] --yes    close them
+#   claude-tab-groups setup [--profile P]...                 load (or reload) the helper extension
+#
+# A Claude group is a tab group titled "Claude" or "Claude (MCP)", with or
+# without the extension's status prefix (⌛ working, 🔔 needs input, ✅ done).
+# It is idle when none of its tabs was used in the last MIN minutes (default
+# 30). Groups marked ⌛ are never closed. A Claude Code session whose group is
+# closed just opens a new one on its next browser call.
+#
+# P is a Claude extension name (megan:Work), a Chrome profile name, or a
+# profile dir (Profile 5); see `claude-chrome-browser`. Without --profile,
+# every profile that has the helper extension loaded is used.
+#
+# AppleScript cannot see tab groups, so the work is done by a tiny helper
+# extension (chrome/claude-tab-groups-helper, loaded unpacked once per profile)
+# driven through chrome/helper_client.py. `setup` also gives bin/secure-input
+# the helper it needs.
+
+set -euo pipefail
+
+script_dir="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+chrome_dir="$(cd "$script_dir/../chrome" && pwd)"
+
+cmd="run"
+if [[ "${1:-}" == "setup" ]]; then
+  cmd="setup"
+  shift
+fi
+
+profiles=()
+idle=30
+apply=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --profile)
+      [[ $# -ge 2 ]] || { echo "claude-tab-groups: --profile needs a value" >&2; exit 2; }
+      profiles+=("$2"); shift 2 ;;
+    --idle)
+      [[ "${2:-}" =~ ^[0-9]+$ ]] || { echo "claude-tab-groups: --idle needs minutes" >&2; exit 2; }
+      idle="$2"; shift 2 ;;
+    --yes) apply=1; shift ;;
+    -h|--help) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "claude-tab-groups: unknown argument '$1' (try --help)" >&2; exit 2 ;;
+  esac
+done
+
+export CTG_CMD="$cmd" CTG_IDLE="$idle" CTG_APPLY="$apply" CTG_CHROME_DIR="$chrome_dir"
+
+python3 -I -B - ${profiles[@]+"${profiles[@]}"} <<'PY'
+import os, subprocess, sys
+
+sys.path.insert(0, os.environ["CTG_CHROME_DIR"])
+from helper_client import HELPER_ID, HELPER_DIR, all_profiles, find, helper_loaded, label, \
+    open_in_profile, run_job
+
+cmd = os.environ["CTG_CMD"]
+idle = int(os.environ["CTG_IDLE"])
+apply = os.environ["CTG_APPLY"] == "1"
+profiles = all_profiles()
+wanted = sys.argv[1:]
+
+if wanted:
+    targets = [find(profiles, q, "claude-tab-groups") for q in wanted]
+else:
+    targets = [p for p in profiles if p["ids"]]
+
+if cmd == "setup":
+    loaded = [p for p in targets if helper_loaded(p)]
+    missing = [p for p in targets if not helper_loaded(p)]
+    for p in loaded:
+        # Reload the unpacked helper so it runs the repo's current code.
+        open_in_profile(p, f"chrome-extension://{HELPER_ID}/run.html#reload")
+        print(f"claude-tab-groups: reloaded the helper extension in {label(p)}")
+    if not missing:
+        sys.exit(0)
+    print("Load the helper extension in each profile that just opened chrome://extensions:")
+    print("  1. turn on Developer mode (top right)")
+    print("  2. Load unpacked -> choose this folder (its path is on the clipboard):")
+    print(f"     {HELPER_DIR}")
+    print(f"  It must show ID {HELPER_ID}.")
+    subprocess.run(["pbcopy"], input=HELPER_DIR.encode(), check=False)
+    for p in missing:
+        print(f"  - {label(p)} ({p['dir']})")
+        open_in_profile(p, "chrome://extensions")
+    sys.exit(0)
+
+if not wanted:
+    skipped = [p for p in targets if not helper_loaded(p)]
+    targets = [p for p in targets if helper_loaded(p)]
+    for p in skipped:
+        print(f"claude-tab-groups: skipping {label(p)}: helper extension not loaded "
+              f"(run `claude-tab-groups setup --profile '{label(p)}'`)", file=sys.stderr)
+    if not targets:
+        sys.exit("claude-tab-groups: no profile has the helper extension; run `claude-tab-groups setup`")
+else:
+    for p in targets:
+        if not helper_loaded(p):
+            sys.exit(f"claude-tab-groups: helper extension not loaded in {label(p)}; "
+                     f"run `claude-tab-groups setup --profile '{label(p)}'`")
+
+def run_helper(p):
+    report = run_job(p, {"kind": "tab-groups", "apply": apply, "idleMinutes": idle})
+    report.setdefault("groups", [])
+    return report
+
+def fmt_idle(m):
+    if m is None:
+        return "?"
+    if m < 60:
+        return f"{m}m"
+    if m < 60 * 48:
+        return f"{m // 60}h{m % 60:02d}m"
+    return f"{m // 1440}d"
+
+ACTION = {
+    "close": "would close", "closed": "closed", "error": "FAILED",
+    "keep:working": "keep (working)", "keep:recent": "keep (recent)",
+}
+
+failed = False
+total = 0
+for p in targets:
+    report = run_helper(p)
+    print(f"{label(p)} ({p['dir']})")
+    if report.get("error"):
+        failed = True
+        print(f"  error: {report['error']}")
+        continue
+    groups = report.get("groups", [])
+    if not groups:
+        print("  no Claude tab groups")
+        continue
+    print(f"  {'ACTION':<15} {'IDLE':>7} {'TABS':>4}  {'FIRST TAB':<60} GROUP")
+    for g in sorted(groups, key=lambda g: (g["action"].startswith("keep"), -(g["idleMinutes"] or 0))):
+        url = (g["urls"] or [""])[0]
+        url = url if len(url) <= 60 else url[:57] + "..."
+        line = f"  {ACTION.get(g['action'], g['action']):<15} {fmt_idle(g['idleMinutes']):>7} " \
+               f"{len(g['tabIds']):>4}  {url:<60} {g['title']}"
+        if g.get("error"):
+            failed = True
+            line += f"  ({g['error']})"
+        print(line)
+        total += g["action"] in ("close", "closed")
+
+if total:
+    if apply:
+        print(f"\nclosed {total} idle Claude tab group(s)")
+    else:
+        print(f"\n{total} idle Claude tab group(s) (idle >= {idle}m); rerun with --yes to close them")
+sys.exit(1 if failed else 0)
+PY

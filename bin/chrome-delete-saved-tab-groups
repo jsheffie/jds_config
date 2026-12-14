@@ -1,0 +1,149 @@
+#!/usr/bin/env bash
+# Delete Chrome saved tab groups in bulk by driving the bookmarks bar UI.
+#
+#   chrome-delete-saved-tab-groups --window huvrdata.com            # dry run: list what is visible
+#   chrome-delete-saved-tab-groups --window huvrdata.com --yes      # delete every closed "Claude" group
+#   chrome-delete-saved-tab-groups --window huvrdata.com --yes --match '' --limit 20
+#
+# Chrome has no bulk delete and no extension API for closed saved groups, so
+# this right-clicks each button in the "Saved Tab Groups" toolbar and picks
+# "Delete group". That is Chrome's own delete path, so the deletions sync.
+# Groups hidden behind the overflow button move into the bar as it empties.
+#
+# Needs:
+# - The terminal allowed under Privacy & Security -> Accessibility and
+#   -> Automation -> System Events.
+# - The bookmarks bar showing in the target window (it shows on a New Tab
+#   page) with "Show tab groups" on.
+# - The Chrome window on the visible space the whole time: macOS hides
+#   windows on other spaces from System Events. The script focuses the window
+#   first (through yabai when present); keep your hands off until it finishes.
+# - A delete confirmation dialog stops the script. Tick "Don't ask again" once
+#   by hand, then rerun.
+#
+# Only groups whose button reads "... group - Closed" are touched, so a group
+# that is open in a window is left alone. Written against Chrome 158 on macOS.
+set -euo pipefail
+
+window=""
+match="Claude"
+limit=0
+apply=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --window) window="$2"; shift 2 ;;
+    --match) match="$2"; shift 2 ;;
+    --limit) limit="$2"; shift 2 ;;
+    --yes) apply=1; shift ;;
+    -h|--help) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "chrome-delete-saved-tab-groups: unknown argument: $1" >&2; exit 2 ;;
+  esac
+done
+if [ -z "$window" ]; then
+  echo "chrome-delete-saved-tab-groups: --window <window title substring> is required (e.g. the profile name shown in the title bar)" >&2
+  exit 2
+fi
+
+# Bring the window (and its space) to the front.
+if command -v yabai >/dev/null 2>&1; then
+  wid="$(yabai -m query --windows | WINDOW="$window" python3 -c '
+import json, os, sys
+want = os.environ["WINDOW"]
+ws = [w for w in json.load(sys.stdin) if w.get("app") == "Google Chrome" and want in w.get("title", "")]
+print(ws[0]["id"] if ws else "")')"
+  if [ -z "$wid" ]; then
+    echo "chrome-delete-saved-tab-groups: no Chrome window with \"$window\" in its title" >&2
+    exit 1
+  fi
+  yabai -m window --focus "$wid" || true
+else
+  osascript -e 'tell application "Google Chrome" to activate'
+fi
+sleep 1.5
+
+exec osascript - "$window" "$match" "$limit" "$apply" <<'APPLESCRIPT'
+on run argv
+  set windowMatch to item 1 of argv
+  set titleMatch to item 2 of argv
+  set maxDeletes to (item 3 of argv) as integer
+  set doApply to (item 4 of argv) is "1"
+  set deleted to 0
+  set stalls to 0
+
+  tell application "System Events" to tell process "Google Chrome"
+    repeat
+      -- The window disappears from System Events if Chrome dies or the space changes.
+      set wins to (windows whose name contains windowMatch)
+      if (count of wins) is 0 then
+        return "stopped: Chrome window \"" & windowMatch & "\" is not visible (crashed, closed, or on another space). deleted " & deleted
+      end if
+      set win to item 1 of wins
+
+      try
+        set bar to first toolbar of (first toolbar of group 1 of group 1 of group 1 of group 1 of group 1 of win whose description is "Bookmarks") whose description is "Saved Tab Groups"
+      on error
+        return "stopped: no \"Saved Tab Groups\" toolbar in that window (show the bookmarks bar, e.g. on a New Tab page). deleted " & deleted
+      end try
+
+      -- Closed groups whose label matches, last one first.
+      set candidates to {}
+      set labels to {}
+      repeat with b in (buttons of bar)
+        set d to description of b
+        if d ends with "group - Closed" and (titleMatch is "" or d contains titleMatch) then
+          set end of candidates to contents of b
+          set end of labels to d
+        end if
+      end repeat
+
+      if not doApply then
+        set AppleScript's text item delimiters to linefeed
+        return "dry run: " & (count of candidates) & " matching closed group(s) visible in the bar right now (more may sit behind the overflow button):" & linefeed & (labels as text) & linefeed & "rerun with --yes to delete"
+      end if
+      if (count of candidates) is 0 then
+        return "done: no matching closed groups left in the bar. deleted " & deleted
+      end if
+      if maxDeletes > 0 and deleted ≥ maxDeletes then
+        return "stopped at --limit. deleted " & deleted
+      end if
+
+      set target to item -1 of candidates
+
+      perform action "AXShowMenu" of target
+
+      -- The context menu is its own window; find its "Delete group" item.
+      set deleteItem to missing value
+      repeat 20 times
+        repeat with w in windows
+          try
+            set deleteItem to (first menu item of menu 1 of group 1 of group 1 of w whose title is "Delete group")
+            exit repeat
+          end try
+        end repeat
+        if deleteItem is not missing value then exit repeat
+        delay 0.1
+      end repeat
+      if deleteItem is missing value then
+        key code 53 -- Escape
+        set stalls to stalls + 1
+        if stalls ≥ 5 then return "stopped: could not open the context menu 5 times in a row. deleted " & deleted
+        delay 0.5
+      else
+        click deleteItem
+
+        -- Let Chrome settle: one delete makes it rewrite every remaining
+        -- pinned group. The bar refills from the overflow at once, and the
+        -- labels are all alike, so there is nothing reliable to poll for.
+        delay 0.6
+        if (count of (sheets of win)) > 0 or (count of (windows whose subrole is "AXDialog")) > 0 then
+          return "stopped: Chrome is asking for confirmation. Tick \"Don't ask again\", confirm, and rerun. deleted " & deleted
+        end if
+
+        set deleted to deleted + 1
+        set stalls to 0
+        if deleted mod 10 is 0 then log "deleted " & deleted & " so far"
+      end if
+    end repeat
+  end tell
+end run
+APPLESCRIPT
