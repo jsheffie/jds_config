@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "claude-tab-groups helper",
-  "description": "Lets bin/claude-tab-groups list and close idle Claude tab groups in this profile.",
+  "name": "jds_config Chrome helper",
+  "description": "Lets jds_config bin/ scripts look at this profile: claude-tab-groups (idle Claude tab groups) and secure-input (which tab holds Secure Keyboard Entry).",
   "version": "1.0.0",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvD5BpKdW8eqgM13e2ON4Lqlt3J7UHKGNIbJTPTaTiDG+bDJIcCc3pBioPhtjU91R93QZqTZhjn1NYmPuUn0FL7aI9Xa7nx+g9EbEg6psFprxedVWdJiyfparqHfbnI6ZwbrUOWXjnCat71ptUCQs+JTLwCm2Au8WfcWZEvMwQRTZcoVopze3ChQhU4neqwr+6thuLeybzApQnoXzPXui27TG+KBCA3qQDlScX+94RN96PRvNibv9O5mk8wUCwYLQpq713lv39NbErolXWVrC8wFfSSnixISSNSX6QiHEp++fGjSAZeQNhzkvw9fjRtbYjDXNQmgEpVmEURKghctM3QIDAQAB",
   "background": { "service_worker": "background.js" },
-  "permissions": ["tabs", "tabGroups", "storage"],
-  "host_permissions": ["http://127.0.0.1/*"]
+  "permissions": ["tabs", "tabGroups", "storage", "scripting"],
+  "host_permissions": ["<all_urls>"]
 }

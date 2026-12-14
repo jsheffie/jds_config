@@ -18,7 +18,8 @@
 #
 # AppleScript cannot see tab groups, so the work is done by a tiny helper
 # extension (chrome/claude-tab-groups-helper, loaded unpacked once per profile)
-# driven through chrome/helper_client.py.
+# driven through chrome/helper_client.py. `setup` also gives bin/secure-input
+# the helper it needs.
 
 set -euo pipefail
 

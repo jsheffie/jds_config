@@ -17,6 +17,7 @@ import secrets
 import subprocess
 import sys
 import threading
+import time
 
 HELPER_ID = "fdlgpimaklflkjfedjkalgcdojliflhi"   # from the manifest "key"
 HELPER_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "claude-tab-groups-helper")
@@ -59,13 +60,31 @@ def helper_loaded(p):
     return False
 
 
-def open_in_profile(p, url):
-    subprocess.run(["open", "-g", "-na", "Google Chrome", "--args",
-                    f"--profile-directory={p['dir']}", url], check=True)
+def open_profile_dirs(chrome_pid):
+    """Profile dirs Chrome has loaded: each keeps its History database open."""
+    out = subprocess.run(["lsof", "-Fn", "-p", str(chrome_pid)],
+                         capture_output=True, text=True).stdout
+    prefix = "n" + CHROME_ROOT + "/"
+    dirs = set()
+    for line in out.splitlines():
+        if line.startswith(prefix) and line.endswith("/History"):
+            dirs.add(line[len(prefix):-len("/History")])
+    return dirs
 
 
-def run_job(p, job, timeout=30):
-    """Serve job to the helper page in profile p and return its report."""
+def open_in_profile(p, url, new_window=False):
+    args = ["open", "-g", "-na", "Google Chrome", "--args", f"--profile-directory={p['dir']}"]
+    if new_window:
+        args.append("--new-window")
+    subprocess.run(args + [url], check=True)
+
+
+def run_job(p, job, timeout=30, new_window=False):
+    """Serve job to the helper page in profile p and return its report.
+
+    new_window opens the page in its own window, so no existing window's
+    active tab changes while the job looks at them.
+    """
     token = secrets.token_hex(16)
     body = json.dumps(job).encode()
     box, done = {}, threading.Event()
@@ -100,7 +119,8 @@ def run_job(p, job, timeout=30):
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
         port = srv.server_address[1]
-        open_in_profile(p, f"chrome-extension://{HELPER_ID}/run.html#port={port}&token={token}")
+        open_in_profile(p, f"chrome-extension://{HELPER_ID}/run.html#port={port}&token={token}",
+                        new_window=new_window)
         if not done.wait(timeout):
             return {"error": f"no report from the helper within {timeout}s "
                              f"(is {label(p)} open and the helper enabled?)"}
@@ -109,3 +129,19 @@ def run_job(p, job, timeout=30):
         srv.shutdown()
         srv.server_close()
 
+
+def wait_helper_closed(timeout=5):
+    """Wait until no helper page is open.
+
+    The page closes itself right after posting its report, and Chrome
+    activates when that window closes, so bringing another app to the front
+    before then does not stick.
+    """
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        urls = subprocess.run(["osascript", "-e", 'tell application "Google Chrome" to '
+                               'get URL of every tab of every window'],
+                              capture_output=True, text=True).stdout
+        if HELPER_ID not in urls:
+            return
+        time.sleep(0.1)

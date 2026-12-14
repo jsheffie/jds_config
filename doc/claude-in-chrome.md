@@ -158,9 +158,10 @@ they pile up. `bin/claude-tab-groups` closes the idle ones:
 - AppleScript has no tab groups and Chrome refuses remote debugging on the
   normal user data dir, so the work is done by `chrome/claude-tab-groups-helper`,
   an unpacked extension (fixed ID `fdlgpimaklflkjfedjkalgcdojliflhi`,
-  permissions `tabs`, `tabGroups`, `storage` and `http://127.0.0.1/*`).
-  `chrome/helper_client.py` serves the job on a one-shot 127.0.0.1 server with
-  a random token, opens the helper's page in the profile
+  permissions `tabs`, `tabGroups`, `storage`, `scripting` and `<all_urls>`; the
+  last two are for `secure-input` below). `chrome/helper_client.py` serves the
+  job on a one-shot 127.0.0.1 server with a random token, opens the helper's
+  page in the profile
   (`open -g -na "Google Chrome" --args --profile-directory=...`), and returns
   the report the page posts back. The page closes itself.
 - `tab.lastAccessed` only moves when a person activates a tab, so a group that
@@ -178,6 +179,38 @@ they pile up. `bin/claude-tab-groups` closes the idle ones:
   Load unpacked. Run `setup` again after changing the helper: it reloads it
   where it is already loaded.
 
+## Which app is eating my hotkeys (Secure Keyboard Entry)
+
+When skhd hotkeys (yabai space navigation, app launchers) silently stop
+working, something usually holds macOS Secure Keyboard Entry, which hides
+keystrokes from event taps. `bin/secure-input` names the holder:
+
+    secure-input          # exit 0: off; exit 1: held, and by what
+    secure-input --fix    # Chrome: also blur that password field; exit 0 once off
+
+Secure input kills the yabai keys used to find windows, so do not hunt for
+the window: cmd-tab to a terminal (macOS handles cmd-tab itself, so it should
+still work; not yet confirmed) and run `--fix`.
+
+- Chrome holds it while the active tab of any of its windows has a password
+  field focused, even a background window on another space and even when
+  Chrome is not frontmost. It lets go once that tab loses focus or stops being
+  the active one. Chrome is one process for every profile, so the pid in
+  `ioreg` does not say which profile.
+- For Chrome the script runs the helper's `secure-input` job in every running
+  profile (those with an open `History` database) that has the helper. The
+  job opens in its own window, so no window's active tab changes, then the
+  script brings the app you were in back to the front. Profiles without the
+  helper are listed as not checked: run `claude-tab-groups setup --profile <name>`.
+- `--fix` blurs the focused password field in that tab, which is enough for
+  Chrome to let go; the window stays where it is. If no tab is found, the
+  remaining fix is quitting Chrome (cmd-q), which closes every profile.
+- Ghostty turns it on by itself at password prompts (sudo, ssh passphrases)
+  and via Ghostty > Secure Keyboard Entry. Finder and Slack have held it too.
+- AppleScript could read a tab's focus with "Allow JavaScript from Apple
+  Events", but that lets any process allowed to automate Chrome run JS in
+  every logged-in tab, so it stays off.
+
 ## Troubleshooting
 
 | Symptom | What to do |
@@ -191,7 +224,7 @@ they pile up. `bin/claude-tab-groups` closes the idle ones:
 | `start` says the window did not take focus | yabai could not raise it, e.g. it is minimized or on a fullscreen space. Bring it up by hand and retry. |
 | The clip shows the wrong area | The window moved or a space switched during the recording. Re-record without touching it. |
 | `stop` says the recorder had already exited | Something ended screencapture early. `stop` packs whatever it wrote; check `~/.local/state/pr-record/screencapture.log`. |
-| `claude-tab-groups` says the helper is not loaded, or no report arrived | Run `claude-tab-groups setup --profile <name>` and load the helper unpacked in that profile. If it is loaded but disabled, enable it in chrome://extensions. |
+| `claude-tab-groups` or `secure-input` says the helper is not loaded, or no report arrived | Run `claude-tab-groups setup --profile <name>` and load the helper unpacked in that profile. If it is loaded but disabled, enable it in chrome://extensions. |
 | Device id changed | Happens only if the extension is reinstalled in that profile. Nothing to edit: the script re-reads Chrome's files on every session start. |
 
 ## Why not just hardcode the ids

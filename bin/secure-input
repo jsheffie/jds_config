@@ -1,0 +1,131 @@
+#!/usr/bin/env bash
+# secure-input - say which app (and, for Chrome, which tab) holds macOS Secure
+# Keyboard Entry.
+#
+# Usage:
+#   secure-input          exit 0 if secure input is off, 1 if something holds it
+#   secure-input --fix    for Chrome, also take focus out of that password field
+#                         (no clicking, no hunting for the window); exit 0 if
+#                         secure input is off afterwards
+#
+# While any process has secure input on, macOS hides keystrokes from event
+# taps, so skhd hotkeys (yabai space navigation, app launchers) silently stop
+# working. The holder's pid is kCGSSessionSecureInputPID in `ioreg`.
+#
+# Chrome holds it while the active tab of ANY of its windows has a password
+# field focused, even a background window on another space, and lets go once
+# that tab loses focus or stops being the active one. Chrome is one process
+# for every profile, so the pid does not say which profile either. For Chrome
+# this script asks the helper extension (see `claude-tab-groups setup`) in
+# each running profile which active tab has a focused password field, then
+# puts the app you were in back in front.
+#
+# Ghostty turns it on by itself at password prompts (sudo, ssh passphrases)
+# and via the Ghostty > Secure Keyboard Entry menu item.
+
+set -euo pipefail
+
+fix=0
+case "${1:-}" in
+  "") ;;
+  --fix) fix=1 ;;
+  -h|--help) sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  *) echo "secure-input: unknown argument '$1' (try --help)" >&2; exit 2 ;;
+esac
+
+script_dir="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+
+# Present once per session entry; empty when nothing holds secure input.
+pid="$(ioreg -l -w 0 | sed -n 's/.*"kCGSSessionSecureInputPID"=\([0-9][0-9]*\).*/\1/p' | head -n 1)"
+if [[ -z "$pid" ]]; then
+  echo "secure input: off"
+  exit 0
+fi
+
+comm="$(ps -o comm= -p "$pid" 2>/dev/null || true)"
+app="$(basename "${comm:-unknown}")"
+echo "secure input: ON, held by $app (pid $pid)"
+
+case "$app" in
+  "Google Chrome")
+    export SI_CHROME_DIR="$script_dir/../chrome" SI_PID="$pid" SI_FIX="$fix"
+    python3 -I -B - <<'PY' || true
+import os, subprocess, sys
+
+sys.path.insert(0, os.environ["SI_CHROME_DIR"])
+from helper_client import all_profiles, helper_loaded, label, open_profile_dirs, run_job, \
+    wait_helper_closed
+
+def front_app():
+    r = subprocess.run(["osascript", "-e", 'tell application "System Events" to get bundle '
+                        'identifier of first process whose frontmost is true'],
+                       capture_output=True, text=True)
+    return r.stdout.strip()
+
+fix = os.environ["SI_FIX"] == "1"
+running = open_profile_dirs(int(os.environ["SI_PID"]))
+profiles = [p for p in all_profiles() if p["dir"] in running]
+checked = [p for p in profiles if helper_loaded(p)]
+unchecked = [p for p in profiles if not helper_loaded(p)]
+
+front = front_app()
+found, uninspected, errors = [], [], []
+try:
+    for p in checked:
+        # A window of its own, so no existing window's active tab changes.
+        report = run_job(p, {"kind": "secure-input", "fix": fix}, timeout=20, new_window=True)
+        if report.get("error"):
+            errors.append(f"{label(p)}: {report['error']}")
+        for t in report.get("tabs", []):
+            if t["password"]:
+                found.append((p, t))
+            elif t.get("error"):
+                uninspected.append((p, t))
+finally:
+    if front and front != "com.google.Chrome":
+        wait_helper_closed()
+        subprocess.run(["open", "-b", front], check=False)
+
+for p, t in found:
+    print(f"  password field focused in {label(p)}:")
+    print(f"    {t['title']}")
+    print(f"    {t['url']}")
+    if fix:
+        print("  took focus out of that field" if t["fixed"] else "  could not take focus out of that field")
+if found:
+    if not fix:
+        print("  fix: run `secure-input --fix`, or click outside the password field on that page")
+    sys.exit(0)
+
+if checked:
+    print("  no active tab has a focused password field in " + ", ".join(label(p) for p in checked))
+for p, t in uninspected:
+    print(f"  could not look inside {label(p)}: {t['title']}  {t['url']}")
+for e in errors:
+    print(f"  error: {e}")
+for p in unchecked:
+    print(f"  not checked: {label(p)} has no helper extension "
+          f"(run `claude-tab-groups setup --profile '{label(p)}'`)")
+print("  if nothing above explains it, quit Chrome (cmd-q) and reopen it")
+PY
+    ;;
+  ghostty|Terminal|iTerm2)
+    echo "  a terminal pane is at a password prompt (sudo, ssh passphrase), or"
+    echo "  '$app > Secure Keyboard Entry' is checked: finish or cancel the prompt, or uncheck it"
+    ;;
+  *)
+    echo "  a password field or prompt in $app has focus: dismiss it, or quit $app"
+    ;;
+esac
+
+if [[ "$fix" == 1 ]]; then
+  [[ "$app" == "Google Chrome" ]] || echo "  --fix only knows how to fix Chrome"
+  sleep 0.5
+  if ioreg -l -w 0 | grep -q '"kCGSSessionSecureInputPID"'; then
+    echo "secure input: still ON"
+  else
+    echo "secure input: now off"
+    exit 0
+  fi
+fi
+exit 1
