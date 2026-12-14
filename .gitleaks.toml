@@ -1,0 +1,14 @@
+# Default gitleaks rules, plus one allowlist.
+[extend]
+useDefault = true
+
+# A Chrome extension manifest's "key" is the extension's RSA public key
+# (base64 DER, which always starts MIIBIjAN for 2048-bit RSA). It pins the
+# unpacked extension's ID and is meant to be published; there is no private
+# key in this repo.
+[[allowlists]]
+description = "Chrome extension manifest public key"
+condition = "AND"
+paths = ['''(^|/)manifest\.json$''']
+regexTarget = "line"
+regexes = ['''"key":\s*"MIIBIjAN[A-Za-z0-9+/=]+"''']

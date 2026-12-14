@@ -139,6 +139,45 @@ Using it:
 - `attach` needs `gh auth status` to pass. Over ssh the login keychain is
   locked, so run it from a local terminal.
 
+## Cleaning up idle Claude tab groups
+
+Every Claude Code session and the side panel open their own tab group, and
+they pile up. `bin/claude-tab-groups` closes the idle ones:
+
+    claude-tab-groups                              # dry run over every profile with the helper
+    claude-tab-groups --profile megan:Work --yes   # close them in one profile
+    claude-tab-groups --idle 120                   # idle means unused for 120 min (default 30)
+
+- A Claude group is one titled `Claude` or `Claude (MCP)`, with or without
+  the extension's status prefix (⌛ working, 🔔 needs input, ✅ done). Session
+  groups are not titled after the session, so a group cannot be matched to a
+  running session, and side panel groups look the same.
+- Groups marked ⌛ are never closed. The rest close once none of their tabs
+  has been used for `--idle` minutes. If a live session's group is closed, its
+  next browser call opens a new group.
+- AppleScript has no tab groups and Chrome refuses remote debugging on the
+  normal user data dir, so the work is done by `chrome/claude-tab-groups-helper`,
+  an unpacked extension (fixed ID `fdlgpimaklflkjfedjkalgcdojliflhi`,
+  permissions `tabs`, `tabGroups`, `storage` and `http://127.0.0.1/*`).
+  `chrome/helper_client.py` serves the job on a one-shot 127.0.0.1 server with
+  a random token, opens the helper's page in the profile
+  (`open -g -na "Google Chrome" --args --profile-directory=...`), and returns
+  the report the page posts back. The page closes itself.
+- `tab.lastAccessed` only moves when a person activates a tab, so a group that
+  Claude drives in the background would look idle. The helper's service worker
+  stamps group retitles (the ⌛/✅ flip on every turn) and tab navigation, title
+  and load changes, and idle time uses the latest of all of these. Stamps live in
+  `chrome.storage.session`, which is cleared when Chrome restarts and when the
+  helper is reloaded (including by `setup`). Right after either, a group Claude
+  used minutes ago can look idle, so dry-run before `--yes`.
+- The helper ungroups the tabs before closing them, because closing a group's
+  tabs can leave the group behind as a saved tab group.
+- Setup, once per profile: `claude-tab-groups setup --profile megan:Work` (or
+  `make -C chrome install` for every profile with the Claude extension) opens
+  chrome://extensions and copies the helper path. Turn on Developer mode, then
+  Load unpacked. Run `setup` again after changing the helper: it reloads it
+  where it is already loaded.
+
 ## Troubleshooting
 
 | Symptom | What to do |
@@ -152,6 +191,7 @@ Using it:
 | `start` says the window did not take focus | yabai could not raise it, e.g. it is minimized or on a fullscreen space. Bring it up by hand and retry. |
 | The clip shows the wrong area | The window moved or a space switched during the recording. Re-record without touching it. |
 | `stop` says the recorder had already exited | Something ended screencapture early. `stop` packs whatever it wrote; check `~/.local/state/pr-record/screencapture.log`. |
+| `claude-tab-groups` says the helper is not loaded, or no report arrived | Run `claude-tab-groups setup --profile <name>` and load the helper unpacked in that profile. If it is loaded but disabled, enable it in chrome://extensions. |
 | Device id changed | Happens only if the extension is reinstalled in that profile. Nothing to edit: the script re-reads Chrome's files on every session start. |
 
 ## Why not just hardcode the ids

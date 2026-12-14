@@ -10,6 +10,8 @@
 #
 # Usage:
 #   claude-chrome-browser          print the role -> profile -> deviceId table
+#   claude-chrome-browser json     the same table as JSON (role, dir, email, name,
+#                                  ext_name, ids)
 #   claude-chrome-browser hook     SessionStart hook: reads hook JSON on stdin,
 #                                  prints routing guidance for that cwd
 #
@@ -214,6 +216,10 @@ for root in roots:
                              ext_name=name, ids=ids))
 
 profiles.sort(key=lambda p: {"work": 0, "personal": 1, "lucy": 2}.get(p["role"], 3))
+
+if mode == "json":
+    print(json.dumps(profiles, indent=2))
+    sys.exit(0)
 
 if mode != "hook":
     print(f"{'ROLE':<9} {'PROFILE DIR':<11} {'ACCOUNT':<30} {'DEVICE ID':<36} EXT NAME")
