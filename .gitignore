@@ -2,6 +2,9 @@
 *.plist
 BetterTouchTool/btt_user_variables.plist
 
+# Chrome writes this into an unpacked theme's folder when it loads it
+Cached Theme.pak
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

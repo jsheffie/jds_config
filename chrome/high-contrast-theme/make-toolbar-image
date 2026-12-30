@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Write images/toolbar.png, which colors the active tab but not the toolbar.
+
+Chrome paints one image down through the active tab, the toolbar and the
+bookmarks bar. The top TAB_BOTTOM rows are all that shows in the tab.
+"""
+import struct
+import zlib
+from pathlib import Path
+
+TAB = (201, 168, 98)      # active tab
+TOOLBAR = (53, 54, 58)    # keep equal to "toolbar" in manifest.json
+TAB_BOTTOM = 56           # 55 leaves a gap under the tab, 57 leaks into the toolbar
+WIDTH, HEIGHT = 32, 1000  # Chrome tiles it; tall enough to never repeat
+
+
+def chunk(kind, data):
+    return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+
+rows = [TAB] * TAB_BOTTOM + [TOOLBAR] * (HEIGHT - TAB_BOTTOM)
+pixels = b"".join(b"\0" + bytes(rgb) * WIDTH for rgb in rows)
+out = Path(__file__).parent / "images" / "toolbar.png"
+out.parent.mkdir(exist_ok=True)
+out.write_bytes(
+    b"\x89PNG\r\n\x1a\n"
+    + chunk(b"IHDR", struct.pack(">IIBBBBB", WIDTH, HEIGHT, 8, 2, 0, 0, 0))
+    + chunk(b"IDAT", zlib.compress(pixels, 9))
+    + chunk(b"IEND", b"")
+)
+print(f"wrote {out}")

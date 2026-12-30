@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "High Contrast Active Tab",
+  "description": "Muted gold active tab on a near-black tab strip, so the selected tab is obvious.",
+  "version": "1.1",
+  "theme": {
+    "images": {
+      "theme_toolbar": "images/toolbar.png"
+    },
+    "colors": {
+      "frame": [20, 20, 20],
+      "frame_inactive": [35, 35, 35],
+      "toolbar": [53, 54, 58],
+      "tab_text": [0, 0, 0],
+      "tab_background_text": [170, 170, 170],
+      "bookmark_text": [225, 225, 225],
+      "toolbar_button_icon": [210, 210, 210]
+    }
+  }
+}
