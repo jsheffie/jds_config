@@ -1,7 +1,7 @@
 [
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1786629821.7892261,
+    "BTTLastUpdatedAt" : 1792204634.1608171,
     "BTTTriggerType" : 0,
     "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
     "BTTUUID" : "B58A2BF2-267E-499E-99FF-1A229DE4DDBE",
@@ -17,14 +17,15 @@
     "BTTActionsToExecute" : [
       {
         "BTTTriggerBelongsToPreset" : "Default",
-        "BTTLastUpdatedAt" : 1778357454.3316379,
+        "BTTLastUpdatedAt" : 1798595486.226419,
         "BTTTriggerType" : 0,
         "BTTTriggerParentUUID" : "B58A2BF2-267E-499E-99FF-1A229DE4DDBE",
         "BTTIsPureAction" : true,
         "BTTUUID" : "A8C7C944-B43C-4313-8B48-C86857D0DC8D",
         "BTTPredefinedActionType" : 251,
-        "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
-        "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":0,\"BTTScreenOrigin\":1,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":0,\"BTTNewWindowWidthAbsolute\":1720,\"BTTScreensToMove\":0,\"BTTNewYRelative\":0,\"BTTNewYAbsolute\":-24,\"BTTNewXRelative\":0,\"BTTOriginToUse\":1,\"BTTChangeWindowWidth\":true,\"BTTNewXAbsolute\":0,\"BTTUseVisibleFrame\":false,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":0,\"BTTChangeWidthRelative\":0,\"BTTActiveOrHoveredWindow\":0,\"BTTChangeWindowHeight\":true,\"BTTNewWindowHeightAbsolute\":1416,\"BTTChangeXOrigin\":1}",
+        "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+        "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":1,\"BTTScreenOrigin\":1,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":100,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+        "BTTActionMoveResizeName" : "Left half",
         "BTTAdditionalConfiguration" : "0",
         "BTTTriggerOnDown" : 0,
         "BTTLayoutIndependentChar" : "宸",
@@ -39,14 +40,15 @@
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1778357454.3316379,
+    "BTTLastUpdatedAt" : 1798595486.226419,
     "BTTTriggerType" : 0,
     "BTTTriggerParentUUID" : "B58A2BF2-267E-499E-99FF-1A229DE4DDBE",
     "BTTIsPureAction" : true,
     "BTTUUID" : "A8C7C944-B43C-4313-8B48-C86857D0DC8D",
     "BTTPredefinedActionType" : 251,
-    "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
-    "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":0,\"BTTScreenOrigin\":1,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":0,\"BTTNewWindowWidthAbsolute\":1720,\"BTTScreensToMove\":0,\"BTTNewYRelative\":0,\"BTTNewYAbsolute\":-24,\"BTTNewXRelative\":0,\"BTTOriginToUse\":1,\"BTTChangeWindowWidth\":true,\"BTTNewXAbsolute\":0,\"BTTUseVisibleFrame\":false,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":0,\"BTTChangeWidthRelative\":0,\"BTTActiveOrHoveredWindow\":0,\"BTTChangeWindowHeight\":true,\"BTTNewWindowHeightAbsolute\":1416,\"BTTChangeXOrigin\":1}",
+    "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+    "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":1,\"BTTScreenOrigin\":1,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":100,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+    "BTTActionMoveResizeName" : "Left half",
     "BTTAdditionalConfiguration" : "0",
     "BTTTriggerOnDown" : 0,
     "BTTLayoutIndependentChar" : "宸",
@@ -59,7 +61,7 @@
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1786629821.789263,
+    "BTTLastUpdatedAt" : 1792204634.1607671,
     "BTTTriggerType" : 0,
     "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
     "BTTUUID" : "5F2A1EA3-E07B-4563-BF60-8DAC0D675A9D",
@@ -75,13 +77,14 @@
     "BTTActionsToExecute" : [
       {
         "BTTTriggerBelongsToPreset" : "Default",
-        "BTTLastUpdatedAt" : 1778357601.1364961,
+        "BTTLastUpdatedAt" : 1798595486.2331882,
         "BTTTriggerParentUUID" : "5F2A1EA3-E07B-4563-BF60-8DAC0D675A9D",
         "BTTIsPureAction" : true,
         "BTTUUID" : "BBE04CB0-8261-4EA9-A856-B0C61D251A2B",
         "BTTPredefinedActionType" : 251,
-        "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
-        "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":0,\"BTTScreenOrigin\":2,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":0,\"BTTNewWindowWidthAbsolute\":1720,\"BTTScreensToMove\":0,\"BTTNewYRelative\":0,\"BTTNewYAbsolute\":-24,\"BTTNewXRelative\":0,\"BTTOriginToUse\":2,\"BTTChangeWindowWidth\":true,\"BTTNewXAbsolute\":0,\"BTTUseVisibleFrame\":false,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":0,\"BTTChangeWidthRelative\":0,\"BTTActiveOrHoveredWindow\":0,\"BTTChangeWindowHeight\":true,\"BTTNewWindowHeightAbsolute\":1416,\"BTTChangeXOrigin\":1}",
+        "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+        "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":2,\"BTTScreenOrigin\":2,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":100,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+        "BTTActionMoveResizeName" : "Right half",
         "BTTOrder" : 2
       }
     ],
@@ -89,28 +92,14 @@
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1778629022.415905,
-    "BTTTriggerType" : 630,
-    "BTTTriggerTypeDescriptionReadOnly" : "Group",
-    "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
-    "BTTUUID" : "BA9E7768-835D-46EA-A55F-FB6252B1BE8A",
-    "BTTShortcutKeyboardType" : 0,
-    "BTTTriggerOnDown" : 1,
-    "BTTGroupName" : "New Group",
-    "BTTShortcutKeyCode" : -1,
-    "BTTOrder" : 1,
-    "BTTAutoAdaptToKeyboardLayout" : 0,
-    "BTTBelongsToApp" : "Trash"
-  },
-  {
-    "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1778357601.1364961,
+    "BTTLastUpdatedAt" : 1798595486.2331882,
     "BTTTriggerParentUUID" : "5F2A1EA3-E07B-4563-BF60-8DAC0D675A9D",
     "BTTIsPureAction" : true,
     "BTTUUID" : "BBE04CB0-8261-4EA9-A856-B0C61D251A2B",
     "BTTPredefinedActionType" : 251,
-    "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
-    "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":0,\"BTTScreenOrigin\":2,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":0,\"BTTNewWindowWidthAbsolute\":1720,\"BTTScreensToMove\":0,\"BTTNewYRelative\":0,\"BTTNewYAbsolute\":-24,\"BTTNewXRelative\":0,\"BTTOriginToUse\":2,\"BTTChangeWindowWidth\":true,\"BTTNewXAbsolute\":0,\"BTTUseVisibleFrame\":false,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":0,\"BTTChangeWidthRelative\":0,\"BTTActiveOrHoveredWindow\":0,\"BTTChangeWindowHeight\":true,\"BTTNewWindowHeightAbsolute\":1416,\"BTTChangeXOrigin\":1}",
+    "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+    "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":2,\"BTTScreenOrigin\":2,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":100,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+    "BTTActionMoveResizeName" : "Right half",
     "BTTOrder" : 2,
     "BTTBelongsToApp" : "Global"
   },
@@ -128,19 +117,20 @@
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1778359723.7905831,
+    "BTTLastUpdatedAt" : 1798595486.239326,
     "BTTTriggerParentUUID" : "9DDD7755-EC30-4140-8196-66C5B38E64D6",
     "BTTIsPureAction" : true,
     "BTTUUID" : "AF35F276-654B-4C98-B477-98A7E6796076",
     "BTTPredefinedActionType" : 251,
-    "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
-    "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":0,\"BTTScreenOrigin\":2,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":0,\"BTTNewWindowWidthAbsolute\":1720,\"BTTScreensToMove\":0,\"BTTNewYRelative\":0,\"BTTNewYAbsolute\":-24,\"BTTNewXRelative\":0,\"BTTOriginToUse\":2,\"BTTChangeWindowWidth\":true,\"BTTNewXAbsolute\":0,\"BTTUseVisibleFrame\":false,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":0,\"BTTChangeWidthRelative\":0,\"BTTActiveOrHoveredWindow\":0,\"BTTChangeWindowHeight\":true,\"BTTNewWindowHeightAbsolute\":1375,\"BTTChangeXOrigin\":1}",
+    "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+    "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":2,\"BTTScreenOrigin\":2,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":100,\"BTTNewWindowHeightAbsoluteAddition\":-41,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+    "BTTActionMoveResizeName" : "Right half, 41px short",
     "BTTOrder" : 2,
     "BTTBelongsToApp" : "Global"
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1786629821.789253,
+    "BTTLastUpdatedAt" : 1792204634.1608119,
     "BTTTriggerType" : 0,
     "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
     "BTTUUID" : "9DDD7755-EC30-4140-8196-66C5B38E64D6",
@@ -156,13 +146,14 @@
     "BTTActionsToExecute" : [
       {
         "BTTTriggerBelongsToPreset" : "Default",
-        "BTTLastUpdatedAt" : 1778359723.7905831,
+        "BTTLastUpdatedAt" : 1798595486.239326,
         "BTTTriggerParentUUID" : "9DDD7755-EC30-4140-8196-66C5B38E64D6",
         "BTTIsPureAction" : true,
         "BTTUUID" : "AF35F276-654B-4C98-B477-98A7E6796076",
         "BTTPredefinedActionType" : 251,
-        "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
-        "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":0,\"BTTScreenOrigin\":2,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":0,\"BTTNewWindowWidthAbsolute\":1720,\"BTTScreensToMove\":0,\"BTTNewYRelative\":0,\"BTTNewYAbsolute\":-24,\"BTTNewXRelative\":0,\"BTTOriginToUse\":2,\"BTTChangeWindowWidth\":true,\"BTTNewXAbsolute\":0,\"BTTUseVisibleFrame\":false,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":0,\"BTTChangeWidthRelative\":0,\"BTTActiveOrHoveredWindow\":0,\"BTTChangeWindowHeight\":true,\"BTTNewWindowHeightAbsolute\":1375,\"BTTChangeXOrigin\":1}",
+        "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+        "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":2,\"BTTScreenOrigin\":2,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":100,\"BTTNewWindowHeightAbsoluteAddition\":-41,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+        "BTTActionMoveResizeName" : "Right half, 41px short",
         "BTTOrder" : 2
       }
     ],
@@ -186,14 +177,14 @@
     "BTTActionsToExecute" : [
       {
         "BTTTriggerBelongsToPreset" : "Default",
-        "BTTLastUpdatedAt" : 1778358270.422487,
+        "BTTLastUpdatedAt" : 1798595486.25123,
         "BTTTriggerParentUUID" : "4FCF1E8C-40B8-4658-8590-C952FE46EEA4",
         "BTTIsPureAction" : true,
         "BTTUUID" : "3AC983A6-76AE-45BD-B863-19765C329214",
         "BTTPredefinedActionType" : 251,
-        "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
-        "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":0,\"BTTScreenOrigin\":1,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":0,\"BTTNewWindowWidthAbsolute\":1720,\"BTTScreensToMove\":0,\"BTTNewYRelative\":0,\"BTTNewYAbsolute\":-24,\"BTTNewXRelative\":0,\"BTTOriginToUse\":1,\"BTTChangeWindowWidth\":true,\"BTTNewXAbsolute\":0,\"BTTUseVisibleFrame\":false,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":0,\"BTTChangeWidthRelative\":0,\"BTTActiveOrHoveredWindow\":0,\"BTTChangeWindowHeight\":true,\"BTTNewWindowHeightAbsolute\":708,\"BTTChangeXOrigin\":1}",
-        "BTTActionMoveResizeName" : "\u0019\u000f",
+        "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+        "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":1,\"BTTScreenOrigin\":1,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":50,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+        "BTTActionMoveResizeName" : "Top-left quarter",
         "BTTOrder" : 3
       }
     ],
@@ -201,14 +192,14 @@
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1778358270.422487,
+    "BTTLastUpdatedAt" : 1798595486.25123,
     "BTTTriggerParentUUID" : "4FCF1E8C-40B8-4658-8590-C952FE46EEA4",
     "BTTIsPureAction" : true,
     "BTTUUID" : "3AC983A6-76AE-45BD-B863-19765C329214",
     "BTTPredefinedActionType" : 251,
-    "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
-    "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":0,\"BTTScreenOrigin\":1,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":0,\"BTTNewWindowWidthAbsolute\":1720,\"BTTScreensToMove\":0,\"BTTNewYRelative\":0,\"BTTNewYAbsolute\":-24,\"BTTNewXRelative\":0,\"BTTOriginToUse\":1,\"BTTChangeWindowWidth\":true,\"BTTNewXAbsolute\":0,\"BTTUseVisibleFrame\":false,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":0,\"BTTChangeWidthRelative\":0,\"BTTActiveOrHoveredWindow\":0,\"BTTChangeWindowHeight\":true,\"BTTNewWindowHeightAbsolute\":708,\"BTTChangeXOrigin\":1}",
-    "BTTActionMoveResizeName" : "\u0019\u000f",
+    "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+    "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":1,\"BTTScreenOrigin\":1,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":50,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+    "BTTActionMoveResizeName" : "Top-left quarter",
     "BTTOrder" : 3,
     "BTTBelongsToApp" : "Global"
   },
@@ -230,13 +221,14 @@
     "BTTActionsToExecute" : [
       {
         "BTTTriggerBelongsToPreset" : "Default",
-        "BTTLastUpdatedAt" : 1778358431.8974581,
+        "BTTLastUpdatedAt" : 1798595486.264116,
         "BTTTriggerParentUUID" : "BC214E46-25F0-40B6-9F2C-912C5F90DF4B",
         "BTTIsPureAction" : true,
         "BTTUUID" : "2D20D3A4-F581-4F94-BA45-D44B091B1B52",
         "BTTPredefinedActionType" : 251,
-        "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
-        "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":0,\"BTTScreenOrigin\":1,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":0,\"BTTNewWindowWidthAbsolute\":1720,\"BTTScreensToMove\":0,\"BTTNewYRelative\":0,\"BTTNewYAbsolute\":-24,\"BTTNewXRelative\":0,\"BTTOriginToUse\":1,\"BTTChangeWindowWidth\":true,\"BTTNewXAbsolute\":1720,\"BTTUseVisibleFrame\":false,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":0,\"BTTChangeWidthRelative\":0,\"BTTActiveOrHoveredWindow\":0,\"BTTChangeWindowHeight\":true,\"BTTNewWindowHeightAbsolute\":708,\"BTTChangeXOrigin\":1}",
+        "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+        "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":2,\"BTTScreenOrigin\":2,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":50,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+        "BTTActionMoveResizeName" : "Top-right quarter",
         "BTTOrder" : 4
       }
     ],
@@ -244,13 +236,14 @@
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1778358431.8974581,
+    "BTTLastUpdatedAt" : 1798595486.264116,
     "BTTTriggerParentUUID" : "BC214E46-25F0-40B6-9F2C-912C5F90DF4B",
     "BTTIsPureAction" : true,
     "BTTUUID" : "2D20D3A4-F581-4F94-BA45-D44B091B1B52",
     "BTTPredefinedActionType" : 251,
-    "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
-    "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":0,\"BTTScreenOrigin\":1,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":0,\"BTTNewWindowWidthAbsolute\":1720,\"BTTScreensToMove\":0,\"BTTNewYRelative\":0,\"BTTNewYAbsolute\":-24,\"BTTNewXRelative\":0,\"BTTOriginToUse\":1,\"BTTChangeWindowWidth\":true,\"BTTNewXAbsolute\":1720,\"BTTUseVisibleFrame\":false,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":0,\"BTTChangeWidthRelative\":0,\"BTTActiveOrHoveredWindow\":0,\"BTTChangeWindowHeight\":true,\"BTTNewWindowHeightAbsolute\":708,\"BTTChangeXOrigin\":1}",
+    "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+    "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":2,\"BTTScreenOrigin\":2,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":50,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+    "BTTActionMoveResizeName" : "Top-right quarter",
     "BTTOrder" : 4,
     "BTTBelongsToApp" : "Global"
   },
@@ -272,12 +265,14 @@
     "BTTActionsToExecute" : [
       {
         "BTTTriggerBelongsToPreset" : "Default",
-        "BTTLastUpdatedAt" : 1723095387.8090749,
+        "BTTLastUpdatedAt" : 1798595486.2759449,
         "BTTTriggerParentUUID" : "B762159C-C48A-4BC4-A0EE-148563C85CC2",
         "BTTIsPureAction" : true,
         "BTTUUID" : "23E6B58B-9532-4EC0-99C6-42617D601DBA",
-        "BTTPredefinedActionType" : 91,
-        "BTTPredefinedActionName" : "Resize Window to Bottom Left Quarter  or  Corner",
+        "BTTPredefinedActionType" : 251,
+        "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+        "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":3,\"BTTScreenOrigin\":3,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":50,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+        "BTTActionMoveResizeName" : "Bottom-left quarter",
         "BTTOrder" : 5
       }
     ],
@@ -285,25 +280,16 @@
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1723095387.8090749,
+    "BTTLastUpdatedAt" : 1798595486.2759449,
     "BTTTriggerParentUUID" : "B762159C-C48A-4BC4-A0EE-148563C85CC2",
     "BTTIsPureAction" : true,
     "BTTUUID" : "23E6B58B-9532-4EC0-99C6-42617D601DBA",
-    "BTTPredefinedActionType" : 91,
-    "BTTPredefinedActionName" : "Resize Window to Bottom Left Quarter  or  Corner",
+    "BTTPredefinedActionType" : 251,
+    "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+    "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":3,\"BTTScreenOrigin\":3,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":50,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+    "BTTActionMoveResizeName" : "Bottom-left quarter",
     "BTTOrder" : 5,
     "BTTBelongsToApp" : "Global"
-  },
-  {
-    "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1779485912.5695601,
-    "BTTTriggerParentUUID" : "F616AA63-E40F-4554-936D-AD0F60DDE65B",
-    "BTTIsPureAction" : true,
-    "BTTUUID" : "4A93DB9F-D9E2-460B-B271-6E2880F1E921",
-    "BTTPredefinedActionType" : 500,
-    "BTTPredefinedActionName" : "Capture Screenshot to Clipboard",
-    "BTTOrder" : 5,
-    "BTTBelongsToApp" : "Trash"
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
@@ -323,12 +309,14 @@
     "BTTActionsToExecute" : [
       {
         "BTTTriggerBelongsToPreset" : "Default",
-        "BTTLastUpdatedAt" : 1723095440.4582171,
+        "BTTLastUpdatedAt" : 1798595486.289629,
         "BTTTriggerParentUUID" : "A1B35C20-3DFD-4BC4-8642-8E5B2F51A6B4",
         "BTTIsPureAction" : true,
         "BTTUUID" : "FF5D01E4-4B3E-4D0A-9376-F76293BA3816",
-        "BTTPredefinedActionType" : 93,
-        "BTTPredefinedActionName" : "Resize Window to Bottom Right Quarter  or  Corner",
+        "BTTPredefinedActionType" : 251,
+        "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+        "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":4,\"BTTScreenOrigin\":4,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":50,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+        "BTTActionMoveResizeName" : "Bottom-right quarter",
         "BTTOrder" : 6
       }
     ],
@@ -336,66 +324,28 @@
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1723095440.4582171,
+    "BTTLastUpdatedAt" : 1798595486.289629,
     "BTTTriggerParentUUID" : "A1B35C20-3DFD-4BC4-8642-8E5B2F51A6B4",
     "BTTIsPureAction" : true,
     "BTTUUID" : "FF5D01E4-4B3E-4D0A-9376-F76293BA3816",
-    "BTTPredefinedActionType" : 93,
-    "BTTPredefinedActionName" : "Resize Window to Bottom Right Quarter  or  Corner",
-    "BTTOrder" : 6,
-    "BTTBelongsToApp" : "Global"
-  },
-  {
-    "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1786630998.5520611,
-    "BTTTriggerParentUUID" : "70B8D38C-19C6-4C0A-837D-EBB7CD6FB4DD",
-    "BTTIsPureAction" : true,
-    "BTTUUID" : "84C23824-89EB-4CC1-AF9C-1CC8C9FFF4D1",
     "BTTPredefinedActionType" : 251,
-    "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
-    "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":1,\"BTTScreenOrigin\":3,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":1,\"BTTScreensToMove\":0,\"BTTNewYAbsolute\":0,\"BTTNewXRelative\":0,\"BTTOriginToUse\":3,\"BTTNewWindowWidthRelative\":0,\"BTTChangeWindowWidth\":true,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTNewXAbsolute\":1720,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":false,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":1,\"BTTChangeWidthRelative\":1,\"BTTActiveOrHoveredWindow\":0,\"BTTNewWindowHeightRelative\":0,\"BTTChangeWindowHeight\":true,\"BTTNewYRelative\":0,\"BTTChangeXOrigin\":1}",
+    "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+    "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":4,\"BTTScreenOrigin\":4,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":50,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":50,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+    "BTTActionMoveResizeName" : "Bottom-right quarter",
     "BTTOrder" : 6,
     "BTTBelongsToApp" : "Global"
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1723095512.145046,
+    "BTTLastUpdatedAt" : 1798595486.299732,
     "BTTTriggerParentUUID" : "3A6DD98E-DB59-4EB0-AA36-D21424C15E97",
     "BTTIsPureAction" : true,
     "BTTUUID" : "8248263F-A5A7-4878-B863-45F91B22A341",
-    "BTTPredefinedActionType" : 96,
-    "BTTPredefinedActionName" : "Maximize Window to Top Half",
+    "BTTPredefinedActionType" : 251,
+    "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+    "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":1,\"BTTScreenOrigin\":1,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":100,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":50,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+    "BTTActionMoveResizeName" : "Top half",
     "BTTOrder" : 7,
-    "BTTBelongsToApp" : "Global"
-  },
-  {
-    "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1779485852.9562039,
-    "BTTTriggerType" : 0,
-    "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
-    "BTTUUID" : "70B8D38C-19C6-4C0A-837D-EBB7CD6FB4DD",
-    "BTTAdditionalConfiguration" : "1310729",
-    "BTTShortcutKeyboardType" : 211918107,
-    "BTTTriggerOnDown" : 1,
-    "BTTLayoutIndependentChar" : "k",
-    "BTTShortcutKeyCode" : 40,
-    "BTTShortcutAdvancedModifierKeys" : "1310729",
-    "BTTShortcutModifierKeys" : 1310720,
-    "BTTOrder" : 7,
-    "BTTAutoAdaptToKeyboardLayout" : 0,
-    "BTTActionsToExecute" : [
-      {
-        "BTTTriggerBelongsToPreset" : "Default",
-        "BTTLastUpdatedAt" : 1786630998.5520611,
-        "BTTTriggerParentUUID" : "70B8D38C-19C6-4C0A-837D-EBB7CD6FB4DD",
-        "BTTIsPureAction" : true,
-        "BTTUUID" : "84C23824-89EB-4CC1-AF9C-1CC8C9FFF4D1",
-        "BTTPredefinedActionType" : 251,
-        "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
-        "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":1,\"BTTScreenOrigin\":3,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":1,\"BTTScreensToMove\":0,\"BTTNewYAbsolute\":0,\"BTTNewXRelative\":0,\"BTTOriginToUse\":3,\"BTTNewWindowWidthRelative\":0,\"BTTChangeWindowWidth\":true,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTNewXAbsolute\":1720,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":false,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":1,\"BTTChangeWidthRelative\":1,\"BTTActiveOrHoveredWindow\":0,\"BTTNewWindowHeightRelative\":0,\"BTTChangeWindowHeight\":true,\"BTTNewYRelative\":0,\"BTTChangeXOrigin\":1}",
-        "BTTOrder" : 6
-      }
-    ],
     "BTTBelongsToApp" : "Global"
   },
   {
@@ -405,14 +355,14 @@
     "BTTIsPureAction" : true,
     "BTTUUID" : "9D44E48E-3F4F-4C10-A3D9-CAFBA331CEA5",
     "BTTPredefinedActionType" : 251,
-    "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
+    "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
     "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":2,\"BTTScreenOrigin\":0,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":1,\"BTTScreensToMove\":0,\"BTTNewYAbsolute\":0,\"BTTNewXRelative\":0,\"BTTOriginToUse\":0,\"BTTNewWindowWidthRelative\":100,\"BTTChangeWindowWidth\":true,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTNewXAbsolute\":0,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":true,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":2,\"BTTChangeWidthRelative\":1,\"BTTActiveOrHoveredWindow\":0,\"BTTNewWindowHeightRelative\":100,\"BTTChangeWindowHeight\":true,\"BTTNewYRelative\":0,\"BTTChangeXOrigin\":1}",
     "BTTOrder" : 7,
     "BTTBelongsToApp" : "Global"
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1786629821.789268,
+    "BTTLastUpdatedAt" : 1792204634.1608071,
     "BTTTriggerType" : 0,
     "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
     "BTTUUID" : "3A6DD98E-DB59-4EB0-AA36-D21424C15E97",
@@ -428,12 +378,14 @@
     "BTTActionsToExecute" : [
       {
         "BTTTriggerBelongsToPreset" : "Default",
-        "BTTLastUpdatedAt" : 1723095512.145046,
+        "BTTLastUpdatedAt" : 1798595486.299732,
         "BTTTriggerParentUUID" : "3A6DD98E-DB59-4EB0-AA36-D21424C15E97",
         "BTTIsPureAction" : true,
         "BTTUUID" : "8248263F-A5A7-4878-B863-45F91B22A341",
-        "BTTPredefinedActionType" : 96,
-        "BTTPredefinedActionName" : "Maximize Window to Top Half",
+        "BTTPredefinedActionType" : 251,
+        "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+        "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":1,\"BTTScreenOrigin\":1,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":100,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":50,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+        "BTTActionMoveResizeName" : "Top half",
         "BTTOrder" : 7
       }
     ],
@@ -441,18 +393,20 @@
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1723095527.7699671,
+    "BTTLastUpdatedAt" : 1798595486.3094969,
     "BTTTriggerParentUUID" : "8C25D32E-61E4-45FE-B918-D74F60603D77",
     "BTTIsPureAction" : true,
     "BTTUUID" : "DFD24BAE-8845-4B76-944E-F5E742858EBE",
-    "BTTPredefinedActionType" : 95,
-    "BTTPredefinedActionName" : "Maximize Window to Bottom Half",
+    "BTTPredefinedActionType" : 251,
+    "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+    "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":3,\"BTTScreenOrigin\":3,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":100,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":50,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+    "BTTActionMoveResizeName" : "Bottom half",
     "BTTOrder" : 8,
     "BTTBelongsToApp" : "Global"
   },
   {
     "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1786629821.789259,
+    "BTTLastUpdatedAt" : 1792204634.1608,
     "BTTTriggerType" : 0,
     "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
     "BTTUUID" : "8C25D32E-61E4-45FE-B918-D74F60603D77",
@@ -468,12 +422,14 @@
     "BTTActionsToExecute" : [
       {
         "BTTTriggerBelongsToPreset" : "Default",
-        "BTTLastUpdatedAt" : 1723095527.7699671,
+        "BTTLastUpdatedAt" : 1798595486.3094969,
         "BTTTriggerParentUUID" : "8C25D32E-61E4-45FE-B918-D74F60603D77",
         "BTTIsPureAction" : true,
         "BTTUUID" : "DFD24BAE-8845-4B76-944E-F5E742858EBE",
-        "BTTPredefinedActionType" : 95,
-        "BTTPredefinedActionName" : "Maximize Window to Bottom Half",
+        "BTTPredefinedActionType" : 251,
+        "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
+        "BTTActionMoveResizeConfig" : "{\"BTTMoveResizeVersion\":3,\"BTTActiveOrHoveredWindow\":0,\"BTTScreensToMove\":0,\"BTTOriginDisplay\":1,\"BTTDirectionToMove\":0,\"BTTChangeXOrigin\":1,\"BTTChangeYOrigin\":1,\"BTTOriginToUse\":3,\"BTTScreenOrigin\":3,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTNewXAbsolute\":0,\"BTTNewYAbsolute\":0,\"BTTChangeWindowWidth\":1,\"BTTChangeWidthRelative\":1,\"BTTNewWindowWidthRelative\":100,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTChangeWindowHeight\":1,\"BTTChangeHeightRelative\":1,\"BTTNewWindowHeightRelative\":50,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":1,\"BTTCareForStageManager\":0}",
+        "BTTActionMoveResizeName" : "Bottom half",
         "BTTOrder" : 8
       }
     ],
@@ -486,7 +442,7 @@
     "BTTIsPureAction" : true,
     "BTTUUID" : "5BBD4487-4894-4794-907A-7F44B5010C23",
     "BTTPredefinedActionType" : 251,
-    "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
+    "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
     "BTTActionMoveResizeConfig" : "{\"BTTOriginToUse\":0,\"BTTCareForStageManager\":false,\"BTTActiveOrHoveredWindow\":0,\"BTTChangeHeightRelative\":3,\"BTTAddToHeight\":-38,\"BTTOriginDisplay\":0,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTUseVisibleFrame\":false,\"BTTHeightChangeUnit\":0,\"BTTScreenOrigin\":0,\"BTTChangeWindowHeight\":true,\"BTTDirectionToMove\":0,\"BTTScreensToMove\":0}",
     "BTTOrder" : 9,
     "BTTBelongsToApp" : "Global"
@@ -514,7 +470,7 @@
         "BTTIsPureAction" : true,
         "BTTUUID" : "9D44E48E-3F4F-4C10-A3D9-CAFBA331CEA5",
         "BTTPredefinedActionType" : 251,
-        "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
+        "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
         "BTTActionMoveResizeConfig" : "{\"BTTOriginDisplay\":0,\"BTTChangeYOriginRelative\":2,\"BTTScreenOrigin\":0,\"BTTDirectionToMove\":0,\"BTTChangeHeightRelative\":1,\"BTTScreensToMove\":0,\"BTTNewYAbsolute\":0,\"BTTNewXRelative\":0,\"BTTOriginToUse\":0,\"BTTNewWindowWidthRelative\":100,\"BTTChangeWindowWidth\":true,\"BTTNewWindowWidthAbsoluteAddition\":0,\"BTTNewXAbsolute\":0,\"BTTNewWindowHeightAbsoluteAddition\":0,\"BTTUseVisibleFrame\":true,\"BTTChangeYOrigin\":1,\"BTTCareForStageManager\":false,\"BTTChangeXOriginRelative\":2,\"BTTChangeWidthRelative\":1,\"BTTActiveOrHoveredWindow\":0,\"BTTNewWindowHeightRelative\":100,\"BTTChangeWindowHeight\":true,\"BTTNewYRelative\":0,\"BTTChangeXOrigin\":1}",
         "BTTOrder" : 7
       }
@@ -544,7 +500,7 @@
         "BTTIsPureAction" : true,
         "BTTUUID" : "5BBD4487-4894-4794-907A-7F44B5010C23",
         "BTTPredefinedActionType" : 251,
-        "BTTPredefinedActionName" : "Custom Move  or  Resize Window",
+        "BTTPredefinedActionName" : "Move  or  Resize Window to Custom Position and Size",
         "BTTActionMoveResizeConfig" : "{\"BTTOriginToUse\":0,\"BTTCareForStageManager\":false,\"BTTActiveOrHoveredWindow\":0,\"BTTChangeHeightRelative\":3,\"BTTAddToHeight\":-38,\"BTTOriginDisplay\":0,\"BTTChangeXOriginRelative\":0,\"BTTChangeYOriginRelative\":0,\"BTTUseVisibleFrame\":false,\"BTTHeightChangeUnit\":0,\"BTTScreenOrigin\":0,\"BTTChangeWindowHeight\":true,\"BTTDirectionToMove\":0,\"BTTScreensToMove\":0}",
         "BTTOrder" : 9
       }
@@ -580,34 +536,5 @@
       }
     ],
     "BTTBelongsToApp" : "Global"
-  },
-  {
-    "BTTTriggerBelongsToPreset" : "Default",
-    "BTTLastUpdatedAt" : 1779485912.5695419,
-    "BTTTriggerType" : 0,
-    "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
-    "BTTUUID" : "F616AA63-E40F-4554-936D-AD0F60DDE65B",
-    "BTTAdditionalConfiguration" : "786465",
-    "BTTShortcutKeyboardType" : 211918107,
-    "BTTTriggerOnDown" : 1,
-    "BTTLayoutIndependentChar" : "TAB",
-    "BTTShortcutKeyCode" : 48,
-    "BTTShortcutAdvancedModifierKeys" : "786465",
-    "BTTShortcutModifierKeys" : 786432,
-    "BTTOrder" : 13,
-    "BTTAutoAdaptToKeyboardLayout" : 0,
-    "BTTActionsToExecute" : [
-      {
-        "BTTTriggerBelongsToPreset" : "Default",
-        "BTTLastUpdatedAt" : 1779485912.5695601,
-        "BTTTriggerParentUUID" : "F616AA63-E40F-4554-936D-AD0F60DDE65B",
-        "BTTIsPureAction" : true,
-        "BTTUUID" : "4A93DB9F-D9E2-460B-B271-6E2880F1E921",
-        "BTTPredefinedActionType" : 500,
-        "BTTPredefinedActionName" : "Capture Screenshot to Clipboard",
-        "BTTOrder" : 5
-      }
-    ],
-    "BTTBelongsToApp" : "Trash"
   }
 ]
